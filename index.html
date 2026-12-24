@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Guardian - Generador Seguro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ Link Guardian</h1>
+        <p class="subtitle">Generador de enlaces cifrados con análisis de seguridad</p>
+        
+        <div class="form-group">
+            <label for="urlInput">URL a cifrar:</label>
+            <input type="url" id="urlInput" placeholder="https://ejemplo.com/ruta/larga">
+        </div>
+        
+        <div class="form-group">
+            <label for="pinInput">PIN de seguridad (4 dígitos):</label>
+            <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="••••">
+        </div>
+        
+        <div id="analysisResult" class="hidden">
+            <h3>📊 Análisis de Seguridad</h3>
+            <div id="urlhausResult"></div>
+        </div>
+        
+        <button id="analyzeBtn" class="btn-primary">Analizar URL</button>
+        <button id="generateBtn" class="btn-success hidden">Generar Archivo Cifrado</button>
+        
+        <div id="status" class="status"></div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
