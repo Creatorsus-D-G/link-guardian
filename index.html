@@ -3,35 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a2e">
     <title>Link Guardian - Generador Seguro</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
 <body>
     <div class="container">
         <h1>🛡️ Link Guardian</h1>
         <p class="subtitle">Generador de enlaces cifrados con análisis de seguridad</p>
-        
+
         <div class="form-group">
             <label for="urlInput">URL a cifrar:</label>
-            <input type="url" id="urlInput" placeholder="https://ejemplo.com/ruta/larga">
+            <input type="url" id="urlInput" placeholder="https://ejemplo.com/ruta/larga" autocomplete="off" spellcheck="false">
         </div>
-        
+
         <div class="form-group">
             <label for="pinInput">PIN de seguridad (4 dígitos):</label>
-            <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="••••">
+            <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="new-password">
+            <p class="hint">El PIN no se guarda ni viaja dentro del archivo: compártelo por otro canal.</p>
         </div>
-        
+
+        <details class="uh-config">
+            <summary>⚙️ Configurar URLhaus (Auth-Key opcional)</summary>
+            <p class="hint">Desde 2025 la API de abuse.ch pide una clave gratuita: créala en
+                <a href="https://auth.abuse.ch/" target="_blank" rel="noopener">auth.abuse.ch</a>.
+                Sin clave o sin conexión, el veredicto será «SIN VERIFICAR», nunca «segura».</p>
+            <input type="password" id="uhKey" placeholder="Auth-Key de abuse.ch" autocomplete="off" spellcheck="false">
+            <label class="chk"><input type="checkbox" id="uhRemember"> Recordar en este dispositivo</label>
+        </details>
+
+        <button id="analyzeBtn" class="btn-primary">Analizar URL</button>
+
         <div id="analysisResult" class="hidden">
             <h3>📊 Análisis de Seguridad</h3>
-            <div id="urlhausResult"></div>
+            <span id="verdictBadge" class="badge"></span>
+            <div class="uh-row">
+                <strong>URLhaus:</strong>
+                <span class="msg" id="uhMsg"></span>
+                <button id="retryBtn" class="btn-ghost hidden">Reintentar</button>
+            </div>
+            <ul class="checks" id="localChecks"></ul>
+            <div id="dangerBox" class="hidden">
+                <input type="checkbox" id="dangerChk">
+                <label for="dangerChk">Entiendo que esta URL está reportada como maliciosa y quiero cifrarla de todos modos.</label>
+            </div>
         </div>
-        
-        <button id="analyzeBtn" class="btn-primary">Analizar URL</button>
-        <button id="generateBtn" class="btn-success hidden">Generar Archivo Cifrado</button>
-        
-        <div id="status" class="status"></div>
+
+        <button id="generateBtn" class="btn-success hidden" disabled>Generar Archivo Cifrado</button>
+
+        <div id="readyPanel" class="hidden">
+            <div class="fname" id="fileName"></div>
+            <div class="fmeta" id="fileMeta"></div>
+            <div class="ready-actions">
+                <button id="downloadBtn" class="btn-ghost">⬇ Descargar</button>
+                <button id="testBtn" class="btn-ghost">🧪 Probar</button>
+                <button id="newBtn" class="btn-ghost">＋ Nueva</button>
+            </div>
+        </div>
+
+        <div id="status" class="status hidden"></div>
     </div>
-    
-    <script src="js/loader.js"></script>
+
+    <footer>Link Guardian · <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a> · todo ocurre en tu dispositivo</footer>
+
+<script src="js/loader.js"></script>
 </body>
 </html>
