@@ -1,0 +1,14 @@
+{
+    "name": "Link Guardian",
+    "short_name": "LinkGuardian",
+    "description": "Generador de enlaces cifrados con análisis de seguridad. Sin servidores ni telemetría.",
+    "start_url": ".",
+    "scope": ".",
+    "display": "standalone",
+    "background_color": "#1a1a2e",
+    "theme_color": "#1a1a2e",
+    "lang": "es",
+    "icons": [
+        { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    ]
+}
