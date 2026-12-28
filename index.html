@@ -26,12 +26,18 @@
         </div>
 
         <details class="uh-config">
-            <summary>⚙️ Configurar URLhaus (Auth-Key opcional)</summary>
-            <p class="hint">Desde 2025 la API de abuse.ch pide una clave gratuita: créala en
+            <summary>⚙️ Fuentes de análisis y Auth-Key</summary>
+            <p class="hint">URLhaus y ThreatFox comparten la misma Auth-Key gratuita de
                 <a href="https://auth.abuse.ch/" target="_blank" rel="noopener">auth.abuse.ch</a>.
-                Sin clave o sin conexión, el veredicto será «SIN VERIFICAR», nunca «segura».</p>
-            <input type="password" id="uhKey" placeholder="Auth-Key de abuse.ch" autocomplete="off" spellcheck="false">
+                SinkingYachts y PhishStats no necesitan key. Si una fuente falla, el veredicto nunca será «segura».</p>
+            <input type="password" id="uhKey" placeholder="Auth-Key de abuse.ch (URLhaus + ThreatFox)" autocomplete="off" spellcheck="false">
             <label class="chk"><input type="checkbox" id="uhRemember"> Recordar en este dispositivo</label>
+            <div class="src-toggles">
+                <label class="chk"><input type="checkbox" id="srcUrlhaus" checked> URLhaus</label>
+                <label class="chk"><input type="checkbox" id="srcThreatfox" checked> ThreatFox</label>
+                <label class="chk"><input type="checkbox" id="srcSinking" checked> SinkingYachts</label>
+                <label class="chk"><input type="checkbox" id="srcPhishstats" checked> PhishStats</label>
+            </div>
         </details>
 
         <button id="analyzeBtn" class="btn-primary">Analizar URL</button>
