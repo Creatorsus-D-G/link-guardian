@@ -2,11 +2,11 @@
  * Caché offline del núcleo. Nunca intercepta la API de URLhaus.
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-const CACHE = 'link-guardian-v2';
+const CACHE = 'link-guardian-v3';   // ← sube versión para que el caché sirva lo nuevo
 const NUCLEO = [
     './', './index.html', './styles.css',
-    './js/loader.js',               // ← el pastor también se cachea
-    './js/analyzer.js', './js/crypto.js', './js/capsule.js', './js/app.js',
+    './js/loader.js',
+    './js/analyzer.js', './js/sources.js', './js/crypto.js', './js/capsule.js', './js/app.js',
     './manifest.json', './icon.svg'
 ];
 
