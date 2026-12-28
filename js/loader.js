@@ -13,6 +13,7 @@
     // El orden importa: app.js depende de las tres anteriores.
     const REBANO = [
         'js/analyzer.js',
+        'js/sources.js',
         'js/crypto.js',
         'js/capsule.js',
         'js/app.js'
